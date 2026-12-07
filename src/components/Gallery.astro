@@ -1,0 +1,106 @@
+---
+import { gallery } from '../data/gallery';
+---
+
+<section id="galeria" class="scroll-mt-24 bg-white py-20 md:py-28">
+  <div class="site-wrap">
+    <div class="max-w-2xl">
+      <p class="eyebrow">Nasz warsztat</p>
+      <h2 class="section-title mt-5">
+        MIEJSCE, W KTÓRYM TWÓJ SAMOCHÓD JEST W DOBRYCH RĘKACH.
+      </h2>
+    </div>
+
+    <!-- Asymetryczna siatka edytorska: 7+5, 5+7. -->
+    <div class="mt-12 grid gap-4 lg:grid-cols-12 lg:gap-6">
+      {
+        gallery.map((item, index) => (
+          <button
+            type="button"
+            data-gallery-item
+            data-full={item.src}
+            data-alt={item.alt}
+            class:list={[
+              'group relative block overflow-hidden rounded-[1.3rem] border border-line bg-mist focus-visible:outline-accent',
+              item.span === 7 ? 'lg:col-span-7' : 'lg:col-span-5',
+            ]}
+            aria-label={`Powiększ zdjęcie: ${item.alt}`}
+          >
+            <img
+              src={item.src}
+              alt={item.alt}
+              width="1600"
+              height="1067"
+              class:list={[
+                'h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]',
+                item.span === 7 ? 'aspect-[16/10]' : 'aspect-[4/3]',
+              ]}
+              loading={index === 0 ? 'eager' : 'lazy'}
+            />
+            <span
+              class="pointer-events-none absolute inset-0 bg-navy/0 transition-colors group-hover:bg-navy/10"
+              aria-hidden="true"
+            />
+          </button>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox: natywny <dialog> = Esc, blokada fokusu i przywracanie fokusu. -->
+<dialog
+  data-lightbox
+  class="m-0 h-full w-full max-h-none max-w-none bg-transparent p-0 backdrop:bg-navy/85"
+  aria-label="Podgląd zdjęcia z galerii"
+>
+  <div class="flex h-full w-full items-center justify-center p-4 md:p-10">
+    <figure class="relative flex max-h-full w-full max-w-5xl flex-col items-center">
+      <img
+        data-lightbox-image
+        src=""
+        alt=""
+        class="max-h-[80vh] w-auto max-w-full rounded-2xl object-contain"
+      />
+    </figure>
+  </div>
+
+  <button
+    data-lightbox-close
+    type="button"
+    class="absolute right-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/95 text-navy transition-colors hover:bg-white md:right-8 md:top-8"
+  >
+    <span class="sr-only">Zamknij podgląd</span>
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+      <path d="M6 6l12 12"></path>
+      <path d="M18 6 6 18"></path>
+    </svg>
+  </button>
+
+  <button
+    data-lightbox-prev
+    type="button"
+    class="absolute left-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-navy transition-colors hover:bg-white md:left-8"
+  >
+    <span class="sr-only">Poprzednie zdjęcie</span>
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M15 6l-6 6 6 6"></path>
+    </svg>
+  </button>
+
+  <button
+    data-lightbox-next
+    type="button"
+    class="absolute right-3 top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-navy transition-colors hover:bg-white md:right-8"
+  >
+    <span class="sr-only">Następne zdjęcie</span>
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 6l6 6-6 6"></path>
+    </svg>
+  </button>
+</dialog>
+
+<script>
+  import { initGallery } from '../scripts/gallery';
+  initGallery();
+</script>

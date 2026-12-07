@@ -1,0 +1,41 @@
+---
+// Prosty, typograficzny logotyp — łatwy do podmiany na finalne logo klienta.
+interface Props {
+  variant?: 'dark' | 'light';
+  size?: 'sm' | 'md';
+}
+
+const { variant = 'dark', size = 'md' } = Astro.props;
+
+const textColor = variant === 'light' ? 'text-white' : 'text-navy';
+const iconSize = size === 'sm' ? 'h-7 w-7' : 'h-8 w-8';
+const textSize = size === 'sm' ? 'text-base' : 'text-lg';
+const stroke = variant === 'light' ? '#FFFFFF' : '#172333';
+const dot = variant === 'light' ? '#FFFFFF' : '#315E85';
+---
+
+<span class={`inline-flex items-center gap-2.5 ${textColor}`}>
+  <svg
+    class={iconSize}
+    viewBox="0 0 32 32"
+    fill="none"
+    aria-hidden="true"
+  >
+    <path
+      d="M6 8.5 11.5 16 6 23.5"
+      stroke={stroke}
+      stroke-width="2.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+    <path
+      d="M14.5 8.5 20 16l-5.5 7.5"
+      stroke={stroke}
+      stroke-width="2.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"></path>
+    <circle cx="26" cy="16" r="2" fill={dot}></circle>
+  </svg>
+  <span class={`font-extrabold tracking-[-0.01em] leading-none ${textSize}`}>
+    MOTION AUTO
+  </span>
+</span>

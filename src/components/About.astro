@@ -1,0 +1,54 @@
+---
+import Icon from './Icon.astro';
+
+const values = [
+  'Rzetelna diagnostyka.',
+  'Jasne zasady współpracy.',
+  'Dbałość o szczegóły.',
+  'Indywidualne podejście.',
+];
+---
+
+<section id="o-nas" class="scroll-mt-24 bg-canvas py-20 md:py-28">
+  <div class="site-wrap">
+    <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <!-- Zdjęcie po lewej — inny układ niż w sekcji Hero. -->
+      <figure class="overflow-hidden rounded-[1.5rem] border border-line bg-mist">
+        <img
+          src="/images/about-repair.jpg"
+          alt="Mechanik wykonujący naprawę samochodu w warsztacie"
+          width="1600"
+          height="1200"
+          class="aspect-[4/3] h-full w-full object-cover"
+          loading="lazy"
+        />
+      </figure>
+
+      <div>
+        <p class="eyebrow">Poznaj MOTION AUTO</p>
+        <h2 class="section-title mt-5">
+          DOBRY SERWIS ZACZYNA SIĘ OD ZAUFANIA.
+        </h2>
+
+        <p class="mt-6 text-lg leading-relaxed text-muted">
+          Wiemy, jak ważny jest sprawny samochód w codziennym życiu. Dlatego
+          stawiamy na rzetelną diagnostykę, dokładność i jasną komunikację na
+          każdym etapie naprawy.
+        </p>
+
+        <ul class="mt-8 divide-y divide-line border-y border-line">
+          {
+            values.map((value) => (
+              <li class="flex items-center gap-4 py-4">
+                <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
+                  <Icon name="check" class="h-4 w-4" strokeWidth={2.2} />
+                </span>
+                <span class="font-medium text-ink">{value}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

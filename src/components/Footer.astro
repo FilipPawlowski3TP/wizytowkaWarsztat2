@@ -1,0 +1,92 @@
+---
+import Logo from './Logo.astro';
+import { site } from '../data/site';
+
+const footerLinks = [
+  { href: '#uslugi', label: 'Usługi' },
+  { href: '#o-nas', label: 'O nas' },
+  { href: '#jak-dzialamy', label: 'Jak działamy' },
+  { href: '#galeria', label: 'Galeria' },
+  { href: '#kontakt', label: 'Kontakt' },
+];
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-navy text-white">
+  <div class="site-wrap py-14 md:py-16">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <a href="#top" aria-label="MOTION AUTO — strona główna">
+          <Logo variant="light" />
+        </a>
+        <p class="mt-4 max-w-sm leading-relaxed text-white/70">
+          Nowoczesny serwis samochodowy we Wrocławiu. Rzetelna diagnostyka,
+          kompleksowa obsługa aut osobowych i jasna komunikacja na każdym etapie
+          naprawy.
+        </p>
+      </div>
+
+      <nav class="md:col-span-3" aria-label="Nawigacja w stopce">
+        <p class="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-white/50">
+          Nawigacja
+        </p>
+        <ul class="mt-4 space-y-2.5">
+          {
+            footerLinks.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="text-white/80 transition-colors hover:text-white"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="md:col-span-4">
+        <p class="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-white/50">
+          Kontakt
+        </p>
+        <a
+          href={site.phoneHref}
+          class="mt-4 block text-lg font-semibold text-white transition-colors hover:text-accent-soft"
+        >
+          {site.phone}
+        </a>
+        <a
+          href={`mailto:${site.email}`}
+          class="mt-1 block break-all text-white/80 transition-colors hover:text-white"
+        >
+          {site.email}
+        </a>
+        <p class="mt-4 text-white/70">{site.address}, {site.city}</p>
+        <ul class="mt-4 flex gap-4">
+          {
+            site.socials.map((social) => (
+              <li>
+                <a
+                  href={social.href}
+                  class="text-sm text-white/60 underline-offset-4 transition-colors hover:text-white hover:underline"
+                  title="Przykładowy link demonstracyjny"
+                >
+                  {social.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div
+      class="mt-12 flex flex-col gap-3 border-t border-white/15 pt-6 text-sm text-white/50 md:flex-row md:items-center md:justify-between"
+    >
+      <p>© {year} {site.name}. Wszelkie prawa zastrzeżone.</p>
+      <p>{site.demoNote}</p>
+    </div>
+  </div>
+</footer>

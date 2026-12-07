@@ -1,0 +1,213 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+---
+
+<section id="kontakt" class="scroll-mt-24 bg-canvas py-20 md:py-28">
+  <div class="site-wrap">
+    <div class="max-w-2xl">
+      <p class="eyebrow">Skontaktuj się z nami</p>
+      <h2 class="section-title mt-5">TWÓJ SAMOCHÓD POTRZEBUJE SERWISU?</h2>
+      <p class="mt-5 text-lg leading-relaxed text-muted">
+        Zadzwoń lub napisz. Chętnie odpowiemy na Twoje pytania i pomożemy
+        ustalić dogodny termin wizyty.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-14">
+      <!-- Dane kontaktowe -->
+      <div>
+        <ul class="divide-y divide-line border-y border-line">
+          <li class="flex items-start gap-4 py-5">
+            <span class="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+              <Icon name="phone" class="h-5 w-5" />
+            </span>
+            <div>
+              <p class="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-muted">
+                Telefon
+              </p>
+              <a
+                href={site.phoneHref}
+                class="mt-1 block text-lg font-semibold text-ink transition-colors hover:text-accent"
+              >
+                {site.phone}
+              </a>
+            </div>
+          </li>
+
+          <li class="flex items-start gap-4 py-5">
+            <span class="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+              <Icon name="mail" class="h-5 w-5" />
+            </span>
+            <div>
+              <p class="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-muted">
+                Email
+              </p>
+              <a
+                href={`mailto:${site.email}`}
+                class="mt-1 block break-all text-lg font-semibold text-ink transition-colors hover:text-accent"
+              >
+                {site.email}
+              </a>
+            </div>
+          </li>
+
+          <li class="flex items-start gap-4 py-5">
+            <span class="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+              <Icon name="map-pin" class="h-5 w-5" />
+            </span>
+            <div>
+              <p class="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-muted">
+                Adres
+              </p>
+              <p class="mt-1 text-lg font-semibold text-ink">
+                {site.address}, {site.city}
+              </p>
+              <a
+                href={site.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-1.5 inline-flex items-center gap-1.5 text-sm font-medium text-accent underline-offset-4 hover:underline"
+              >
+                Wyznacz trasę w Google Maps
+                <Icon name="arrow-up-right" class="h-4 w-4" />
+              </a>
+            </div>
+          </li>
+
+          <li class="flex items-start gap-4 py-5">
+            <span class="mt-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-accent">
+              <Icon name="clock" class="h-5 w-5" />
+            </span>
+            <div>
+              <p class="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-muted">
+                Godziny otwarcia
+              </p>
+              <dl class="mt-1.5 space-y-1">
+                {
+                  site.openingHours.map((item) => (
+                    <div class="flex flex-wrap items-baseline gap-x-3">
+                      <dt class="text-ink">{item.days}:</dt>
+                      <dd class="font-semibold text-ink">{item.hours}</dd>
+                    </div>
+                  ))
+                }
+              </dl>
+            </div>
+          </li>
+        </ul>
+
+        <p class="mt-5 rounded-xl border border-dashed border-line bg-white px-4 py-3 text-sm text-muted">
+          <span class="font-mono text-[0.66rem] uppercase tracking-[0.18em] text-accent">
+            Demo
+          </span>
+          <span class="ml-2">
+            {site.demoNote} Powyższe dane kontaktowe są przykładowe.
+          </span>
+        </p>
+      </div>
+
+      <!-- Formularz -->
+      <div class="rounded-[1.5rem] border border-line bg-white p-6 md:p-9">
+        <h3 class="text-xl font-bold tracking-[-0.01em] text-navy">
+          Napisz do nas
+        </h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          Wypełnij formularz, a wrócimy do Ciebie z odpowiedzią.
+        </p>
+
+        <form data-contact-form novalidate class="mt-6 space-y-5">
+          <div>
+            <label for="name" class="block text-sm font-medium text-ink">
+              Imię i nazwisko
+            </label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              required
+              aria-describedby="error-name"
+              class="mt-2 w-full rounded-xl border border-line bg-canvas px-4 py-3 text-ink placeholder:text-muted/70 transition-colors focus:border-accent focus:bg-white focus:outline-none"
+              placeholder="np. Anna Kowalska"
+            />
+            <p
+              id="error-name"
+              data-error-for="name"
+              class="mt-1.5 min-h-[1.1rem] text-sm text-red-700"
+            >
+            </p>
+          </div>
+
+          <div>
+            <label for="phone" class="block text-sm font-medium text-ink">
+              Numer telefonu
+            </label>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              autocomplete="tel"
+              required
+              aria-describedby="error-phone"
+              class="mt-2 w-full rounded-xl border border-line bg-canvas px-4 py-3 text-ink placeholder:text-muted/70 transition-colors focus:border-accent focus:bg-white focus:outline-none"
+              placeholder="np. 500 600 700"
+            />
+            <p
+              id="error-phone"
+              data-error-for="phone"
+              class="mt-1.5 min-h-[1.1rem] text-sm text-red-700"
+            >
+            </p>
+          </div>
+
+          <div>
+            <label for="message" class="block text-sm font-medium text-ink">
+              Wiadomość
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              rows="5"
+              required
+              aria-describedby="error-message"
+              class="mt-2 w-full resize-y rounded-xl border border-line bg-canvas px-4 py-3 text-ink placeholder:text-muted/70 transition-colors focus:border-accent focus:bg-white focus:outline-none"
+              placeholder="Opisz, czego potrzebuje Twój samochód..."></textarea>
+            <p
+              id="error-message"
+              data-error-for="message"
+              class="mt-1.5 min-h-[1.1rem] text-sm text-red-700"
+            >
+            </p>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-full">
+            Wyślij wiadomość
+          </button>
+
+          <p class="text-xs leading-relaxed text-muted">
+            Wysłanie wiadomości wymaga podłączenia backendu lub zewnętrznej
+            usługi formularzy — ta wersja demonstracyjna niczego nie wysyła.
+          </p>
+        </form>
+
+        <div
+          data-form-notice
+          role="status"
+          tabindex="-1"
+          hidden
+          class="mt-5 rounded-xl border border-accent/30 bg-accent-soft px-4 py-3 text-sm leading-relaxed text-navy"
+        >
+          To wersja demonstracyjna — wiadomość nie została wysłana. Aby
+          odbierać zapytania od klientów, podłącz backend lub zewnętrzną usługę
+          formularzy (np. Formspree lub Getform).
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initContactForm } from '../scripts/contact-form';
+  initContactForm();
+</script>

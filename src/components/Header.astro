@@ -1,0 +1,94 @@
+---
+import Logo from './Logo.astro';
+
+const navLinks = [
+  { href: '#uslugi', label: 'Usługi' },
+  { href: '#o-nas', label: 'O nas' },
+  { href: '#jak-dzialamy', label: 'Jak działamy' },
+  { href: '#galeria', label: 'Galeria' },
+  { href: '#kontakt', label: 'Kontakt' },
+];
+---
+
+<header
+  data-header
+  class="sticky top-0 z-50 border-b border-line bg-white/90 backdrop-blur transition-shadow data-[scrolled=true]:shadow-[0_10px_30px_-20px_rgba(23,35,51,0.35)]"
+>
+  <div class="site-wrap flex h-16 items-center justify-between gap-6 md:h-[4.5rem]">
+    <a href="#top" aria-label="MOTION AUTO — strona główna" class="shrink-0">
+      <Logo />
+    </a>
+
+    <nav class="hidden items-center gap-8 md:flex" aria-label="Główna nawigacja">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="font-alt text-[0.92rem] font-medium text-ink transition-colors hover:text-accent"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <a href="#kontakt" class="btn btn-primary px-5 py-2.5 text-[0.78rem]">Umów wizytę</a>
+    </nav>
+
+    <button
+      data-nav-toggle
+      type="button"
+      class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white text-navy md:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+    >
+      <span class="sr-only">Otwórz lub zamknij menu</span>
+      <svg
+        class="h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        aria-hidden="true"
+        data-icon-menu
+      >
+        <path d="M4 7h16"></path>
+        <path d="M4 12h16"></path>
+        <path d="M4 17h16"></path>
+      </svg>
+      <svg
+        class="hidden h-5 w-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        aria-hidden="true"
+        data-icon-close
+      >
+        <path d="M6 6l12 12"></path>
+        <path d="M18 6 6 18"></path>
+      </svg>
+    </button>
+  </div>
+
+  <div data-nav-menu id="mobile-menu" class="border-t border-line bg-white md:hidden">
+    <nav class="site-wrap flex flex-col gap-1 py-5" aria-label="Nawigacja mobilna">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="rounded-xl px-3 py-3 font-alt text-base font-medium text-ink transition-colors hover:bg-accent-soft hover:text-accent"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+      <a href="#kontakt" class="btn btn-primary mt-3 w-full">Umów wizytę</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import { initNavigation } from '../scripts/navigation';
+  initNavigation();
+</script>
